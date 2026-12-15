@@ -2,9 +2,9 @@ import { useMemo, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import { HeroStage, type HeroSlide } from "@/components/hero-stage";
-import skyline from "@/assets/hero-skyline.jpg";
-import framing from "@/assets/portfolio-framing.jpg";
-import city from "@/assets/insights-city.jpg";
+import skyline from "@/assets/vancouver-skyline-blue-hour.webp";
+import framing from "@/assets/picture-framing-studio-workbench.webp";
+import city from "@/assets/vancouver-downtown-glass-towers.webp";
 
 // Hero工廠 H01 Flow Field. Header is fixed (80px / 96px), so the stage sits below it.
 // Stage (header excluded): desktop min(80svh, 750); laptop also <= 100svh - header - 64 so the next section peeks; tablet min(70svh, 640); phone max(440, min(560, 100svh - header - 120)).
@@ -90,7 +90,7 @@ const HeroSection = () => {
         ),
       },
       {
-        kind: "photo", src: framing, alt: t("Gilded frames on a framing workshop bench", "裝裱工作室桌上的金色畫框"), reveal: "circle", textFx: "lines",
+        kind: "photo", src: framing, alt: t("Framer checking a gilded frame corner on the workshop bench", "裝裱師在工作台上檢查金色畫框的接角"), reveal: "circle", textFx: "lines",
         content: (
           <Copy
             eyebrow={t("02 · Craftsmanship & Heritage", "02 · 工藝與傳承")}
@@ -105,7 +105,7 @@ const HeroSection = () => {
         ),
       },
       {
-        kind: "photo", src: city, alt: t("City towers at twilight", "暮色中的城市高樓"), reveal: "diagonal", textFx: "words",
+        kind: "photo", src: city, alt: t("Glass towers in downtown Vancouver", "溫哥華市中心的玻璃大樓"), reveal: "diagonal", textFx: "words",
         content: (
           <Copy
             eyebrow={t("03 · Insights", "03 · 洞察觀點")}
