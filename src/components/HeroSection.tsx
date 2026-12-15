@@ -7,9 +7,9 @@ import framing from "@/assets/portfolio-framing.jpg";
 import city from "@/assets/insights-city.jpg";
 
 // Hero工廠 H01 Flow Field. Header is fixed (80px / 96px), so the stage sits below it.
-// Desktop: header + stage = 80svh, max 750px; laptop keeps the next section peeking; mobile min(560px, 100svh - header - 120px).
+// Stage (header excluded): desktop min(80svh, 750); laptop also <= 100svh - header - 64 so the next section peeks; tablet min(70svh, 640); phone max(440, min(560, 100svh - header - 120)).
 const HERO_H =
-  "h-[max(420px,min(560px,calc(100svh-200px)))] md:h-[min(calc(70svh-96px),560px)] lg:h-[max(480px,min(calc(80svh-96px),654px,calc(100svh-206px)))]";
+  "h-[max(440px,min(560px,calc(100svh-200px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-160px)))]";
 
 type Cta = { to: string; label: string };
 
@@ -18,29 +18,29 @@ function Copy({
 }: { eyebrow: string; title: ReactNode; body: string; primary: Cta; secondary: Cta; main?: boolean }) {
   const H = main ? "h1" : "h2";
   return (
-    <div className="section-container flex h-full flex-col justify-center">
+    <div className="section-container flex h-full flex-col justify-center pb-16 pt-6">
       <div className="max-w-[640px]">
-        <div data-hero-in className="gold-line mb-6" />
-        <p data-hero-in className="label-uppercase mb-5">{eyebrow}</p>
+        <div data-hero-in className="gold-line mb-4 md:mb-6" />
+        <p data-hero-in className="label-uppercase mb-3 md:mb-5">{eyebrow}</p>
         <H
           data-hero-title
-          className="font-display text-[clamp(38px,5.6vw,76px)] font-semibold leading-[1.06] tracking-tight text-primary-foreground"
+          className="font-display text-[clamp(34px,5.6vw,76px)] font-semibold leading-[1.06] tracking-tight text-primary-foreground [@media(max-height:760px)]:text-[clamp(32px,4.6vw,58px)]"
         >
           {title}
         </H>
-        <p data-hero-in className="mt-6 max-w-[500px] font-body text-base leading-relaxed text-primary-foreground/85 md:text-lg">
+        <p data-hero-in className="mt-4 max-w-[500px] font-body text-base leading-relaxed text-primary-foreground/85 md:mt-6 md:text-lg [@media(max-height:700px)]:hidden">
           {body}
         </p>
-        <div data-hero-in className="mt-9 flex flex-col gap-4 sm:flex-row">
+        <div data-hero-in className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-4 md:mt-9">
           <Link
             to={primary.to}
-            className="inline-flex items-center justify-center bg-secondary px-8 py-3.5 text-sm font-medium tracking-wide text-secondary-foreground transition-colors hover:bg-secondary/90"
+            className="inline-flex items-center justify-center bg-secondary px-8 py-3 md:py-3.5 text-sm font-medium tracking-wide text-secondary-foreground transition-colors hover:bg-secondary/90"
           >
             {primary.label}
           </Link>
           <Link
             to={secondary.to}
-            className="inline-flex items-center justify-center border border-primary-foreground/40 px-8 py-3.5 text-sm font-medium tracking-wide text-primary-foreground/90 transition-colors hover:border-secondary hover:text-secondary"
+            className="inline-flex items-center justify-center border border-primary-foreground/40 px-8 py-3 md:py-3.5 text-sm font-medium tracking-wide text-primary-foreground/90 transition-colors hover:border-secondary hover:text-secondary"
           >
             {secondary.label}
           </Link>
