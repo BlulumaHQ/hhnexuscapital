@@ -140,7 +140,7 @@ function Portfolio() {
                   <span className="col-start-2 text-[16px] text-quiet md:col-start-auto">{t(c.sector)}</span>
                   <span className="hidden text-[22px] md:block" aria-hidden="true">→</span>
                   <span className="col-start-2 mt-2 flex items-center gap-4 md:hidden">
-                    <span className="grid h-16 w-40 place-items-center bg-white p-2"><img src={c.logo} alt="" className="max-h-full max-w-full object-contain" loading="lazy" /></span>
+                    <span className="block h-16 w-40 bg-white p-2"><img src={c.logo} alt="" width={144} height={48} className="block h-12 w-36 object-contain" loading="lazy" /></span>
                   </span>
                 </FakeLink>
               </li>

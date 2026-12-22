@@ -195,12 +195,12 @@ export function Hero() {
             </div>
 
             {i === 0 ? (
-              <div className="hs-text wrap relative flex h-full flex-col items-center pb-14 pt-8 text-center md:pb-16 md:pt-10 lg:pb-2 lg:pt-[min(6svh,56px)]" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
+              <div className="hs-text wrap relative flex h-full flex-col items-center pb-[68px] pt-8 text-center md:pb-16 md:pt-10 lg:pb-2 lg:pt-[min(6svh,56px)]" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
                 <p data-in className="kicker text-brass-d">{t(s.eyebrow)}</p>
                 <h1 data-title className="mt-4 max-w-[17ch] text-[clamp(34px,8.6vw,44px)] md:text-[56px] lg:max-w-[24ch] lg:text-[min(62px,7svh)] [[data-lang=zh]_&]:max-w-[14ch]">
                   <Chars text={t(s.title)} /> <Chars text={t(s.accent)} className="italic text-brass-d [[data-lang=zh]_&]:not-italic" />
                 </h1>
-                <p data-in className="mt-4 max-w-[52ch] text-balance text-[16px] leading-[1.55] text-quiet [@media(max-height:700px)]:hidden max-[359px]:hidden lg:text-[18px]">{t(s.body)}</p>
+                <p data-in className="mt-4 max-w-[52ch] text-balance text-[16px] leading-[1.55] text-quiet max-md:hidden [@media(max-height:700px)]:hidden lg:text-[18px]">{t(s.body)}</p>
                 <div data-in className="mt-5 flex flex-wrap justify-center gap-3 lg:mt-6">{s.ctas(t)}</div>
                 <div className="relative mt-2 min-h-[150px] w-full flex-1 md:mt-4"><div className="absolute inset-0">
                   <Balance paused={cur !== 0} label={{ left: t({ en: "Capital", zh: "資本" }), right: t({ en: "Culture", zh: "文化" }) }} />
